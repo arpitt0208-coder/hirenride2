@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent-gold: #f7cb46;
+  --dark-navy: #111827;
+  --dark-surface: #f1f5f9;
+  --dark-elevated: #e2e8f0;
+  --text-gray: #64748b;
+  --text-muted: #94a3b8;
+  --surface: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --white: #ffffff;
+  --background: #f8fafc;
+  --foreground: #111827;
+  --primary: #f7cb46;
+  --primary-foreground: #111827;
+  --primary-yellow: #f7cb46;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #111827;
+  --input: rgba(15, 23, 42, 0.08);
+  --ring: #f7cb46;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --hero-overlay-from: rgba(248, 250, 252, 0.55);
+  --hero-overlay-via: rgba(248, 250, 252, 0.25);
+  --hero-overlay-to: #f8fafc;
+  --hero-image-brightness: 1.05;
+  --hero-image-saturate: 1.08;
+  --glow-strength: 0.06;
+}
+
+.dark {
+  --dark-navy: #ffffff;
+  --dark-surface: #141414;
+  --dark-elevated: #1c1c1c;
+  --text-gray: #94a3b8;
+  --text-muted: #64748b;
+  --surface: #141414;
+  --border: rgba(255, 255, 255, 0.08);
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --primary-foreground: #111827;
+  --popover: #141414;
+  --popover-foreground: #ffffff;
+  --muted-foreground: #94a3b8;
+  --accent: #141414;
+  --accent-foreground: #ffffff;
+  --input: rgba(255, 255, 255, 0.1);
+  --card: #141414;
+  --muted: #141414;
+  --hero-overlay-from: rgba(10, 10, 10, 0.75);
+  --hero-overlay-via: rgba(10, 10, 10, 0.5);
+  --hero-overlay-to: #0a0a0a;
+  --hero-image-brightness: 0.82;
+  --hero-image-saturate: 1.12;
+  --glow-strength: 0.14;
+}
+
+@theme inline {
+  --color-primary-yellow: #f7cb46;
+  --color-dark-navy: var(--dark-navy);
+  --color-text-gray: var(--text-gray);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-montserrat);
+  --animate-flip: flip 6s infinite steps(2, end);
+  --animate-rotate: rotate 3s linear infinite both;
+}
+
+@keyframes flip {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  color-scheme: light;
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
+}
+
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+
+::selection {
+  background: rgba(247, 203, 70, 0.35);
+  color: var(--foreground);
+}
